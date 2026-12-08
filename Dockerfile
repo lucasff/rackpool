@@ -7,7 +7,7 @@ COPY . .
 ARG VERSION=dev
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" -o /out/ ./cmd/...
 
-FROM alpine:3.24
+FROM alpine:3.25
 LABEL org.opencontainers.image.title="rackpool" \
       org.opencontainers.image.description="Encrypted, erasure-coded shared media pool: mp-node (default), mp-coord and the mp CLI" \
       org.opencontainers.image.source="https://github.com/lucasff/rackpool"
